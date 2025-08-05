@@ -1,0 +1,30 @@
+$ORIGIN fahmy.com.
+$TTL 1800
+
+; The SOA points to the true master, but it is not listed as a public name server.
+@   IN  SOA     master.fahmy.com. admin.fahmy.com. (
+                2025080502      ; Serial (incremented for the change)
+                7200            ; Refresh
+                3600            ; Retry
+                1209600         ; Expire
+                1800 )          ; Negative Cache TTL
+
+; NS Records: ONLY the four public-facing slaves are listed here.
+@   IN  NS      ns1.fahmy.com.
+@   IN  NS      ns2.fahmy.com.
+@   IN  NS      ns3.fahmy.com.
+@   IN  NS      ns4.fahmy.com.
+
+; A Records for ALL servers in your DNS infrastructure are needed
+; so they can find each other by name.
+
+master  IN  A   10.0.0.1        ; The hidden master's IP
+ns1     IN  A   203.0.113.1     ; Slave 1
+ns2     IN  A   203.0.113.2     ; Slave 2
+ns3     IN  A   198.51.100.3    ; Slave 3
+ns4     IN  A   198.51.100.4    ; Slave 4
+
+; other records for websites
+@       IN  A   127.0.0.1
+api     IN  A   127.0.0.1
+* IN  A   127.0.0.1

@@ -1,0 +1,22 @@
+; The ORIGIN needs a final dot.
+$ORIGIN fahmy.com.
+$TTL 1800 ; 30 minutes
+
+; Both names in the SOA record need a final dot.
+@   IN  SOA     ns1.fahmy.com. abdoad941.gmail.com. (
+                1           ; Serial
+                7200        ; Refresh
+                3600        ; Retry
+                1209600     ; Expires
+                1800 )      ; Negative Cache TTL
+
+; The NS record needs a final dot.
+@   IN  NS      ns1.fahmy.com.
+
+; CRITICAL: Added the missing A record for the name server itself.
+ns1 IN  A       127.0.0.1
+
+; These records were correct.
+@   IN  A       127.0.0.1
+api IN  A       127.0.0.1
+* IN  A       127.0.0.1
